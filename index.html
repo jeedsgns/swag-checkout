@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWAG Checkout | Order your clothes online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <p class="brand">SWAG</p>
+    <div class="intro">
+      <h1>Check out your clothes</h1>
+      <p>Pick a piece, choose your size, and place your order. Your receipt prints on this page as soon as you finish. You can order up to 5 of each item.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="order" aria-labelledby="order-heading">
+      <h2 id="order-heading">Your order</h2>
+
+      <form id="order-form">
+
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" autocomplete="name" placeholder="Maria Santos" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email for your receipt</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="maria@email.com" required>
+        </div>
+
+        <div class="field">
+          <label for="shirt">Shirt</label>
+          <select id="shirt" name="shirt" required>
+            <option value="" selected disabled>Choose a shirt</option>
+            <option value="Classic Tee">Classic Tee (₱450)</option>
+            <option value="Graphic Tee">Graphic Tee (₱600)</option>
+            <option value="Polo">Polo (₱750)</option>
+            <option value="Hoodie">Hoodie (₱1,200)</option>
+          </select>
+        </div>
+
+        <fieldset class="field sizes">
+          <legend>Size</legend>
+          <div class="size-options">
+            <input type="radio" id="size-s" name="size" value="S" required>
+            <label for="size-s">S</label>
+
+            <input type="radio" id="size-m" name="size" value="M">
+            <label for="size-m">M</label>
+
+            <input type="radio" id="size-l" name="size" value="L">
+            <label for="size-l">L</label>
+
+            <input type="radio" id="size-xl" name="size" value="XL">
+            <label for="size-xl">XL</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" name="quantity" min="1" step="1" inputmode="numeric" placeholder="1" required>
+          <p class="hint" id="quantity-hint">Maximum of 5 per item.</p>
+        </div>
+
+        <div id="message" class="message" role="alert" hidden></div>
+
+        <button type="submit" class="btn">Place order</button>
+      </form>
+    </section>
+
+    <section class="receipt-section" aria-labelledby="receipt-heading">
+      <h2 id="receipt-heading" class="visually-hidden">Receipt</h2>
+
+      <div id="receipt-empty" class="receipt-empty">
+        <p>Your receipt will print here after you place your order.</p>
+      </div>
+
+      <div id="confirmation" class="receipt" role="status" aria-live="polite" hidden></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>SWAG Clothing. Sample prices for a class project.</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
